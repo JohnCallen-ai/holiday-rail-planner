@@ -428,7 +428,7 @@ def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
 
-    ap = argparse.ArgumentParser(description="假期铁路串线规划（给假期窗口 + 想去的一堆城市，串出可行铁路链并随机抽一条）")
+    ap = argparse.ArgumentParser(description="假期铁路串线规划（玩票小工具：只认直达车、不做中转；给假期窗口 + 想去的一堆城市，串出可行铁路链并随机抽一条）")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("chain", help="串线规划")
 
@@ -527,6 +527,7 @@ def main() -> None:
                     print(f"    ✗ {names[i]} → {names[j]}：0 趟")
         print(f"  {stats_line}")
         print("  可以试试：缩短 --stay-hours、放宽窗口、去掉某个城市，或换 --return / --oneway。")
+        print("  注意：本工具只认直达车、不做中转（某段 0 趟 = 两市间没直达）；要排中转请改用 12306-rail-planner。")
         return
 
     k = min(max(1, args.top), len(feasible))
